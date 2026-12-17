@@ -76,6 +76,7 @@
       canvas.innerHTML=card.querySelector('.plan svg').outerHTML;
       var col=getComputedStyle(card).getPropertyValue('--c');
       dlg.style.setProperty('--c',col);stage.style.setProperty('--c',col);
+      document.getElementById('v-cap').textContent=card.dataset.real?'Планировка по карте сообщества. Цветные метки показывают проклятые предметы: наведите курсор на строку в списке, чтобы найти метку. Колёсико или щипок меняет масштаб.':'Схема комнат: расположение комнат условное, метки показывают, где лежит предмет. Колёсико или щипок меняет масштаб.';
       st={s:1,x:0,y:0};paint();
       dlg.showModal();document.documentElement.style.overflow='hidden';
       dlg.querySelector('.v-side').scrollTop=0;document.getElementById('v-close').focus();
@@ -84,6 +85,9 @@
       var b=e.target.closest('.plan,.more');if(!b)return;openCard(b.closest('.map'));
     });
     var close=function(){if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();dlg.close()};
+    var vc=document.getElementById('v-content');
+    var hl=function(e,on){var li=e.target.closest('.cursed li');if(!li)return;var k=li.querySelector('.ci').dataset.i;var p=canvas.querySelector('.pin[data-i="'+k+'"]');if(p)p.classList.toggle('hl',on)};
+    vc.addEventListener('mouseover',function(e){hl(e,true)});vc.addEventListener('mouseout',function(e){hl(e,false)});
     document.getElementById('v-close').addEventListener('click',close);
     dlg.addEventListener('close',function(){document.documentElement.style.overflow=''});
     document.getElementById('v-in').addEventListener('click',function(){var m=mid();zoomAt(1.4,m[0],m[1])});
